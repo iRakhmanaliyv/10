@@ -1,0 +1,22 @@
+.pwa-install,
+html[data-theme='dark'] .pwa-install,
+html[data-theme='light'] .pwa-install {
+  color: var(--v-ink);
+  background: var(--v-panel);
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-r-panel);
+  box-shadow: var(--v-shadow);
+}
+
+.pwa-install strong,
+.pwa-install b {
+  font-family: var(--v-display);
+  font-weight: 700;
+  color: var(--v-violet);
+}
+
+.pwa-install button {
+  border-radius: var(--v-r-btn);
+  font-family: var(--v-body);
+  font-weight: 700;
+}

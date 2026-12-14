@@ -1,0 +1,6 @@
+{
+  "name": "ALIF.12",
+  "description": "Boşlanğiç va maktabga kiruvçilar uçun özbek lotin alifbosi (28 harf + ʼ), mantiq, raqamlar va 42 ta interaktiv öyin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

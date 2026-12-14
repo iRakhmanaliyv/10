@@ -1,0 +1,1410 @@
+/* ============================================================================
+   VESNA KIDS — MODERN DESIGN SYSTEM (DEFAULT) + CLASSIC PRESERVATION
+   All Modern styling is strictly scoped under html[data-design="modern"].
+   Classic (html[data-design="classic"]) retains original editorial visuals.
+   ============================================================================ */
+
+/* ── 0. Hide Modern-only DOM hooks when Classic Design is active ─────────── */
+html:not([data-design="modern"]) .dock-tab-icon,
+html:not([data-design="modern"]) .v-hero-progress,
+html:not([data-design="modern"]) .v-hero-portals,
+html:not([data-design="modern"]) .proj-card-diff,
+html:not([data-design="modern"]) .proj-play-cta,
+html:not([data-design="modern"]) .math-progress-strip {
+  display: none !important;
+}
+
+/* Settings Design Switcher (shared cleanly by both Modern & Classic) */
+.design-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface-hover);
+}
+
+.design-opt {
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--v-muted);
+  font-family: var(--v-body);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.design-opt:hover {
+  color: var(--v-ink);
+}
+
+.design-opt.is-active {
+  background: var(--v-violet);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgb(var(--v-violet-rgb) / 0.28);
+}
+
+/* ── 1. Modern Refined Tokens (Purple + White + Blue + Green + Light Green) ─ */
+html[data-design="modern"] {
+  --m-lav: #6d5ce7;
+  --m-lav-soft: #f1eeff;
+  --m-blue: #2563eb;
+  --m-blue-soft: #eff6ff;
+  --m-sky: #0284c7;
+  --m-sky-soft: #eff6ff;
+  --m-green: #059669;
+  --m-green-soft: #ecfdf5;
+  --m-mint: #10b981;
+  --m-mint-soft: #d1fae5;
+  --m-indigo: #4338ca;
+  --m-indigo-soft: #eef2ff;
+
+  --v-violet: #6d5ce7;
+  --v-violet-rgb: 109 92 231;
+  --v-cobalt: #2563eb;
+  --v-turquoise: #059669;
+  --v-turquoise-rgb: 5 150 105;
+  --v-cyan: #2563eb;
+  --v-cyan-rgb: 37 99 235;
+  --v-pink: #2563eb;
+  --v-pink-rgb: 37 99 235;
+  --v-saffron: #059669;
+  --v-saffron-rgb: 5 150 105;
+  --v-coral: #4338ca;
+  --v-coral-rgb: 67 56 202;
+
+  --v-bg: #f8fafc;
+  --v-surface: #ffffff;
+  --v-surface-hover: #f1eeff;
+  --v-card-bg: #ffffff;
+  --v-card-bg-hover: #ffffff;
+  --v-card-border: rgb(109 92 231 / 0.14);
+  --v-card-shadow: 0 8px 24px rgb(30 27 75 / 0.055);
+  --v-card-shadow-hover: 0 14px 32px rgb(109 92 231 / 0.12);
+  --v-ink: #1e1b4b;
+  --v-muted: #525878;
+  --v-line: rgb(30 27 75 / 0.1);
+  --v-line-soft: rgb(30 27 75 / 0.06);
+  --v-nav-glass: rgb(255 255 255 / 0.92);
+  --v-panel: #ffffff;
+  --v-shadow: 0 16px 42px rgb(30 27 75 / 0.12);
+
+  --v-r-nav: 18px;
+  --v-r-card: 18px;
+  --v-r-panel: 20px;
+  --v-r-btn: 14px;
+}
+
+html[data-design="modern"][data-theme="dark"] {
+  --m-lav: #a78bfa;
+  --m-lav-soft: rgb(167 139 250 / 0.16);
+  --m-blue: #60a5fa;
+  --m-blue-soft: rgb(96 165 250 / 0.16);
+  --m-sky: #38bdf8;
+  --m-sky-soft: rgb(56 189 248 / 0.15);
+  --m-green: #10b981;
+  --m-green-soft: rgb(16 185 129 / 0.16);
+  --m-mint: #34d399;
+  --m-mint-soft: rgb(52 211 153 / 0.16);
+  --m-indigo: #93c5fd;
+  --m-indigo-soft: rgb(96 165 250 / 0.16);
+
+  --v-violet: #a78bfa;
+  --v-violet-rgb: 167 139 250;
+  --v-cobalt: #60a5fa;
+  --v-turquoise: #34d399;
+  --v-turquoise-rgb: 52 211 153;
+  --v-cyan: #60a5fa;
+  --v-cyan-rgb: 96 165 250;
+  --v-pink: #60a5fa;
+  --v-pink-rgb: 96 165 250;
+  --v-saffron: #6ee7b7;
+  --v-coral: #93c5fd;
+  --v-coral-rgb: 147 197 253;
+
+  --v-bg: #0e0a20;
+  --v-surface: #171232;
+  --v-surface-hover: #211a44;
+  --v-card-bg: #171232;
+  --v-card-bg-hover: #211a44;
+  --v-card-border: rgb(167 139 250 / 0.18);
+  --v-card-shadow: 0 10px 28px rgb(5 3 16 / 0.34);
+  --v-card-shadow-hover: 0 16px 36px rgb(5 3 16 / 0.48);
+  --v-ink: #f8fafc;
+  --v-muted: #a5b4fc;
+  --v-line: rgb(167 139 250 / 0.16);
+  --v-line-soft: rgb(167 139 250 / 0.09);
+  --v-nav-glass: rgb(17 12 38 / 0.9);
+  --v-panel: #15102e;
+  --v-shadow: 0 20px 52px rgb(4 2 14 / 0.56);
+}
+
+html[data-design="modern"] .site-bg,
+html[data-design="modern"][data-theme="light"] .site-bg {
+  background:
+    radial-gradient(ellipse 56% 48% at 14% 12%, rgb(109 92 231 / 0.075), transparent 72%),
+    radial-gradient(ellipse 52% 48% at 86% 18%, rgb(37 99 235 / 0.065), transparent 70%),
+    radial-gradient(ellipse 46% 44% at 76% 82%, rgb(16 185 129 / 0.065), transparent 70%),
+    var(--v-bg);
+}
+
+html[data-design="modern"][data-theme="dark"] .site-bg {
+  background:
+    radial-gradient(ellipse 56% 46% at 16% 16%, rgb(167 139 250 / 0.12), transparent 72%),
+    radial-gradient(ellipse 52% 46% at 82% 24%, rgb(96 165 250 / 0.09), transparent 70%),
+    radial-gradient(ellipse 44% 40% at 74% 82%, rgb(52 211 153 / 0.08), transparent 72%),
+    var(--v-bg);
+}
+
+/* ── 2. Modern Minimal Navbar ────────────────────────────────────────────── */
+html[data-design="modern"] .dock {
+  height: calc(64px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) clamp(16px, 3.6vw, 44px) 0;
+  border-bottom: 1px solid var(--v-line);
+  background: var(--v-nav-glass);
+  box-shadow: 0 4px 20px rgb(30 27 75 / 0.04);
+}
+
+html[data-design="modern"] .dock-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--v-ink);
+}
+
+html[data-design="modern"] .dock-center {
+  gap: 6px;
+}
+
+html[data-design="modern"] .dock-tab {
+  height: 40px;
+  padding: 0 14px;
+  gap: 7px;
+  border-radius: 999px;
+  color: var(--v-muted);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--v-ease);
+}
+
+html[data-design="modern"] .dock-tab::after {
+  display: none;
+}
+
+html[data-design="modern"] .dock-tab-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.84;
+}
+
+html[data-design="modern"] .dock-tab:hover {
+  color: var(--v-ink);
+  background: var(--v-surface-hover) !important;
+}
+
+html[data-design="modern"] .dock-tab.is-active {
+  background: var(--m-lav-soft) !important;
+  color: var(--v-violet);
+}
+
+html[data-design="modern"] .dock-tab.is-active .dock-tab-icon {
+  opacity: 1;
+}
+
+html[data-design="modern"] .dock-tab-label {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+html[data-design="modern"] .kids-total {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--m-green-soft);
+  color: var(--m-green);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-design="modern"] .dock-icon,
+html[data-design="modern"] .dock-menu-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--v-surface) !important;
+  border: 1px solid var(--v-line);
+  color: var(--v-ink);
+}
+
+html[data-design="modern"] .dock-icon:hover,
+html[data-design="modern"] .dock-menu-btn:hover,
+html[data-design="modern"] .dock-menu-btn.is-open {
+  border-color: var(--v-violet);
+  background: var(--m-lav-soft) !important;
+  color: var(--v-violet);
+}
+
+html[data-design="modern"] .vesna-theme-switch {
+  background: var(--v-surface);
+  border-color: var(--v-line);
+}
+
+html[data-design="modern"] .vts-thumb {
+  background: var(--v-violet);
+  color: #ffffff;
+}
+
+/* Settings & Lang Popovers */
+html[data-design="modern"] .lang-pop,
+html[data-design="modern"] .dock-menu-panel {
+  border-radius: var(--v-r-panel);
+  border: 1px solid var(--v-card-border);
+  box-shadow: var(--v-shadow);
+}
+
+html[data-design="modern"] .chip {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface-hover);
+  font-size: 13px;
+}
+
+html[data-design="modern"] .chip.is-active {
+  background: var(--v-violet);
+  border-color: var(--v-violet);
+  color: #ffffff;
+}
+
+/* ── 3. Home / Hero & 3D Magic Sphere + Pastel Featured Cards ────────────── */
+html[data-design="modern"] .v-hero {
+  top: calc(50% + 24px);
+  width: min(448px, 37vw, calc(100vw - 40px));
+}
+
+@media (min-width: 1080px) and (max-height: 780px) {
+  html[data-design="modern"] .v-hero-kicker {
+    margin-bottom: 8px;
+  }
+  html[data-design="modern"] .v-hero-title {
+    font-size: clamp(36px, 4.3vw, 54px);
+  }
+  html[data-design="modern"] .v-hero-copy {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  html[data-design="modern"] .v-hero-actions {
+    margin-top: 14px;
+  }
+  html[data-design="modern"] .v-hero-progress {
+    margin-top: 10px;
+    padding: 9px 12px;
+  }
+  html[data-design="modern"] .v-hero-portals {
+    margin-top: 10px;
+  }
+  html[data-design="modern"] .v-portal-orb {
+    width: 44px;
+    height: 44px;
+  }
+  html[data-design="modern"] .v-hero-stats {
+    margin-top: 8px;
+  }
+}
+
+html[data-design="modern"] .v-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: var(--m-lav-soft);
+  color: var(--v-violet);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+html[data-design="modern"] .v-hero-title {
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 1.01;
+}
+
+html[data-design="modern"] .v-hero-copy {
+  margin-top: 14px;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.6;
+}
+
+html[data-design="modern"] .v-hero-actions {
+  gap: 10px;
+  margin-top: 22px;
+}
+
+html[data-design="modern"] .v-link {
+  border-radius: var(--v-r-btn);
+  transition: transform 0.2s var(--v-ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-design="modern"] .v-link::after {
+  display: none;
+}
+
+html[data-design="modern"] .v-link--primary {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 16px;
+  background: var(--v-violet);
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgb(var(--v-violet-rgb) / 0.28);
+}
+
+html[data-design="modern"] .v-link--primary:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgb(var(--v-violet-rgb) / 0.34);
+}
+
+html[data-design="modern"] .v-link--secondary {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 13px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-line);
+  color: var(--v-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html[data-design="modern"] .v-link--secondary:hover {
+  transform: translateY(-1px);
+  border-color: var(--v-violet);
+  background: var(--m-lav-soft);
+  color: var(--v-violet);
+}
+
+html[data-design="modern"] .v-hero-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 11px 14px;
+  width: 100%;
+  max-width: 368px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 16px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-card-border);
+  box-shadow: var(--v-card-shadow);
+  transition: transform 0.22s var(--v-ease), border-color 0.2s ease, box-shadow 0.22s var(--v-ease);
+}
+
+html[data-design="modern"] .v-hero-progress:hover,
+html[data-design="modern"] .v-hero-progress:focus-visible {
+  outline: none;
+  transform: translateY(-2px);
+  border-color: var(--v-violet);
+  box-shadow: var(--v-card-shadow-hover);
+}
+
+html[data-design="modern"] .vhp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-design="modern"] .vhp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--m-green-soft);
+  color: var(--m-green);
+  font-family: var(--v-display);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+html[data-design="modern"] .vhp-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--v-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-design="modern"] .vhp-go {
+  margin-left: auto;
+  font-family: var(--v-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--v-violet);
+  white-space: nowrap;
+}
+
+html[data-design="modern"] .vhp-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--v-surface-hover);
+  overflow: hidden;
+}
+
+html[data-design="modern"] .vhp-track i {
+  display: block;
+  height: 100%;
+  width: 8%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--m-lav), var(--m-blue), var(--m-mint));
+  transition: width 0.45s var(--v-ease);
+}
+
+html[data-design="modern"] .v-hero-stats {
+  margin-top: 12px;
+}
+
+/* Featured Pastel Orbit Cards */
+html[data-design="modern"] .gal-card {
+  width: 196px;
+  min-height: 76px;
+  padding: 9px 11px;
+  border-radius: 18px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-card-bg);
+  box-shadow: var(--v-card-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-design="modern"] .gal-card::before {
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  opacity: 0.9;
+}
+
+html[data-design="modern"] .gal-card-num {
+  color: var(--v-muted);
+  font-size: 10.5px;
+}
+
+html[data-design="modern"] .gal-caption {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--v-nav-glass);
+  border: 1px solid var(--v-card-border);
+  box-shadow: var(--v-card-shadow);
+}
+
+/* ── 4. Games Catalog (#view-projects) ───────────────────────────────────── */
+html[data-design="modern"] .proj-host {
+  padding-top: calc(64px + env(safe-area-inset-top) + 32px);
+}
+
+html[data-design="modern"] .proj-header {
+  border-bottom: 0;
+  padding-bottom: 14px;
+}
+
+html[data-design="modern"] .proj-count {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--m-lav-soft);
+  color: var(--v-violet);
+  font-size: 12px;
+}
+
+html[data-design="modern"] .proj-controls {
+  gap: 14px;
+  padding: 0 0 22px;
+  border-bottom: 0;
+}
+
+html[data-design="modern"] .proj-search-wrap {
+  max-width: 440px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--v-line);
+  border-radius: 16px;
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+}
+
+html[data-design="modern"] .proj-search-wrap:focus-within {
+  border-color: var(--v-violet);
+}
+
+html[data-design="modern"] .proj-filter-links {
+  gap: 8px;
+}
+
+html[data-design="modern"] .proj-filter-link {
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+  color: var(--v-muted);
+  font-size: 13.5px;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--v-ease);
+}
+
+html[data-design="modern"] .proj-filter-link::after {
+  display: none;
+}
+
+html[data-design="modern"] .proj-filter-link:hover {
+  border-color: var(--v-violet);
+  color: var(--v-violet);
+  background: var(--m-lav-soft);
+}
+
+html[data-design="modern"] .proj-filter-link.is-active {
+  background: var(--v-violet);
+  border-color: var(--v-violet);
+  color: #ffffff;
+}
+
+html[data-design="modern"] .proj-row {
+  min-height: 242px;
+  padding: 16px 17px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-card-bg);
+  box-shadow: var(--v-card-shadow);
+}
+
+html[data-design="modern"] .proj-row::before {
+  left: 17px;
+  right: 17px;
+  height: 3.5px;
+  border-radius: 0 0 4px 4px;
+  opacity: 0.92;
+}
+
+html[data-design="modern"] .proj-card-head {
+  gap: 8px;
+}
+
+html[data-design="modern"] .proj-row-num {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 11.5px;
+}
+
+html[data-design="modern"] .proj-card-diff {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--v-body);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+html[data-design="modern"] .proj-card-diff.diff--1 {
+  color: var(--m-green);
+}
+
+html[data-design="modern"] .proj-card-diff.diff--2 {
+  color: var(--m-blue);
+}
+
+html[data-design="modern"] .proj-card-diff.diff--3 {
+  color: var(--m-lav);
+}
+
+html[data-design="modern"] .proj-row-glyph {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 12.5px;
+}
+
+html[data-design="modern"] .proj-card-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--v-line-soft);
+}
+
+html[data-design="modern"] .proj-card-actions {
+  gap: 8px;
+}
+
+html[data-design="modern"] .proj-row-pvp {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 11px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface-hover);
+  color: var(--v-ink);
+  font-size: 12px;
+}
+
+html[data-design="modern"] .proj-row-pvp:hover {
+  border-color: var(--m-blue);
+  background: var(--m-blue-soft);
+  color: var(--m-blue);
+}
+
+html[data-design="modern"] .proj-play-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--v-violet);
+  color: #ffffff;
+  font-family: var(--v-display);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s var(--v-ease), background-color 0.18s ease;
+}
+
+html[data-design="modern"] .proj-row:hover .proj-play-cta,
+html[data-design="modern"] .proj-play-cta:hover {
+  background: var(--m-blue);
+  transform: translateY(-1px);
+}
+
+html[data-design="modern"] .proj-row-arrow {
+  display: none !important;
+}
+
+html[data-design="modern"] .proj-empty {
+  border-radius: 20px;
+  border: 1px dashed var(--v-line);
+  background: var(--v-surface);
+  padding: 40px 20px;
+}
+
+/* ── 5. Alphabet Studio (#view-alphabet) ─────────────────────────────────── */
+html[data-design="modern"] .alpha-host {
+  padding-top: calc(64px + env(safe-area-inset-top) + 32px);
+}
+
+html[data-design="modern"] .alpha-studio-head {
+  border-bottom: 0;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+html[data-design="modern"] .alpha-count-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--m-lav-soft);
+  font-size: 12px;
+}
+
+html[data-design="modern"] .alpha-idea-switcher {
+  gap: 10px;
+}
+
+html[data-design="modern"] .alpha-idea-btn {
+  padding: 10px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+}
+
+html[data-design="modern"] .alpha-idea-btn::after,
+html[data-design="modern"] .alpha-filter-btn::after {
+  display: none;
+}
+
+html[data-design="modern"] .alpha-idea-btn.is-active {
+  border-color: var(--v-violet);
+  background: var(--m-lav-soft);
+  color: var(--v-violet);
+}
+
+html[data-design="modern"] .alpha-filter-row {
+  gap: 8px;
+  border-bottom: 0;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+html[data-design="modern"] .alpha-filter-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+  color: var(--v-muted);
+}
+
+html[data-design="modern"] .alpha-filter-btn.is-active {
+  background: var(--v-violet);
+  border-color: var(--v-violet);
+  color: #ffffff;
+}
+
+html[data-design="modern"] .alpha-matrix-board {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px;
+  border: 0;
+}
+
+html[data-design="modern"] .alpha-matrix-cell {
+  min-height: 82px;
+  padding: 12px 11px;
+  border-radius: 16px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+  transition: transform 0.18s var(--v-ease), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html[data-design="modern"] .alpha-matrix-cell:hover {
+  transform: translateY(-2px);
+  border-color: var(--v-violet);
+}
+
+html[data-design="modern"] .alpha-matrix-cell.is-reformed {
+  background: var(--m-sky-soft);
+  border-color: rgb(var(--v-turquoise-rgb) / 0.25);
+}
+
+html[data-design="modern"] .alpha-matrix-cell.is-selected {
+  background: var(--m-lav-soft);
+  border-color: var(--v-violet);
+  box-shadow: 0 0 0 2px rgb(var(--v-violet-rgb) / 0.2);
+}
+
+html[data-design="modern"] .alpha-cell-glyph {
+  font-size: 30px;
+}
+
+html[data-design="modern"] .alpha-stage-card {
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+}
+
+html[data-design="modern"] .alpha-word-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--m-lav-soft);
+  font-size: 13.5px;
+}
+
+html[data-design="modern"] .alpha-subtabs {
+  gap: 8px;
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+html[data-design="modern"] .alpha-subtab {
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--v-surface-hover);
+  box-shadow: none;
+}
+
+html[data-design="modern"] .alpha-subtab.is-active {
+  background: var(--v-violet);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html[data-design="modern"] .alpha-open-game-btn {
+  min-height: 36px;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  border: 0 !important;
+  background: var(--m-blue-soft) !important;
+  color: var(--m-blue) !important;
+}
+
+html[data-design="modern"] .alpha-open-game-btn:hover {
+  background: var(--m-blue) !important;
+  color: #ffffff !important;
+}
+
+html[data-design="modern"] .alpha-mini-pad {
+  border-radius: 16px;
+  border: 2px dashed var(--v-line);
+}
+
+html[data-design="modern"] .alpha-check-opt {
+  min-height: 50px;
+  border-radius: 14px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+}
+
+html[data-design="modern"] .alpha-check-opt:hover {
+  background: var(--m-lav-soft);
+}
+
+html[data-design="modern"] .alpha-check-opt.is-correct {
+  background: var(--m-green-soft);
+  border-color: var(--m-green);
+  color: var(--m-green);
+}
+
+html[data-design="modern"] .alpha-check-opt.is-wrong {
+  background: var(--m-indigo-soft);
+  border-color: var(--m-indigo);
+  color: var(--m-indigo);
+}
+
+html[data-design="modern"] .alpha-spotlight {
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+}
+
+html[data-design="modern"] .alpha-nav-arrow {
+  border-radius: 14px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface-hover);
+}
+
+html[data-design="modern"] .alpha-strip-dock {
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 0;
+}
+
+html[data-design="modern"] .alpha-strip-item {
+  min-width: 54px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+}
+
+html[data-design="modern"] .alpha-strip-item.is-active {
+  background: var(--m-lav-soft);
+  border-color: var(--v-violet);
+}
+
+html[data-design="modern"] .alpha-quiz-card,
+html[data-design="modern"] .alpha-ref-card {
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+}
+
+html[data-design="modern"] .alpha-ref-grid {
+  gap: 8px;
+  border-top: 0;
+}
+
+html[data-design="modern"] .alpha-ref-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v-line-soft);
+  background: var(--v-surface-hover);
+}
+
+html[data-design="modern"] .alpha-games-dock {
+  border-top: 0;
+  margin-top: 28px;
+  padding-top: 8px;
+}
+
+html[data-design="modern"] .alpha-games-grid {
+  gap: 12px;
+}
+
+html[data-design="modern"] .alpha-game-card {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+}
+
+html[data-design="modern"] .alpha-game-pvp-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface-hover);
+}
+
+/* ── 6. Mathematics Studio (#view-math) ──────────────────────────────────── */
+html[data-design="modern"] .math-progress-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+  transition: transform 0.22s var(--v-ease), border-color 0.2s ease, box-shadow 0.22s var(--v-ease);
+}
+
+html[data-design="modern"] .math-progress-strip:hover,
+html[data-design="modern"] .math-progress-strip:focus-visible {
+  outline: none;
+  transform: translateY(-2px);
+  border-color: var(--v-violet);
+  box-shadow: var(--v-card-shadow-hover);
+}
+
+html[data-design="modern"] .math-progress-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--v-ink);
+}
+
+html[data-design="modern"] .math-progress-head strong {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--m-mint-soft);
+  color: var(--m-mint);
+  font-family: var(--v-display);
+}
+
+html[data-design="modern"] .math-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--v-surface-hover);
+  overflow: hidden;
+}
+
+html[data-design="modern"] .math-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--m-mint), var(--m-sky), var(--m-lav));
+  transition: width 0.4s var(--v-ease);
+}
+
+html[data-design="modern"] #math-host .math-topic-board {
+  gap: 10px;
+  border-top: 0;
+}
+
+html[data-design="modern"] #math-host .math-topic-cell {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+  box-shadow: var(--v-card-shadow);
+}
+
+html[data-design="modern"] #math-host .math-topic-cell.is-selected {
+  background: var(--m-lav-soft);
+  border-color: var(--v-violet);
+  box-shadow: 0 0 0 2px rgb(var(--v-violet-rgb) / 0.2);
+}
+
+html[data-design="modern"] #math-host .math-topic-cell.is-practiced .alpha-cell-num {
+  color: var(--m-mint);
+  font-weight: 800;
+}
+
+html[data-design="modern"] #math-host .math-number-guide {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--v-line-soft);
+  background: var(--v-surface-hover);
+}
+
+html[data-design="modern"] #math-host .math-number-grid {
+  gap: 8px;
+}
+
+html[data-design="modern"] #math-host .math-number-chip {
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--v-card-border);
+  background: var(--v-surface);
+}
+
+html[data-design="modern"] #math-host .karra-n-btn {
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface-hover);
+}
+
+html[data-design="modern"] #math-host .karra-n-btn.is-active {
+  background: var(--v-violet);
+  border-color: var(--v-violet);
+  color: #ffffff;
+}
+
+html[data-design="modern"] #math-host .karra-table {
+  gap: 8px;
+  border-top: 0;
+}
+
+html[data-design="modern"] #math-host .karra-row {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--v-line-soft);
+  background: var(--v-surface-hover);
+}
+
+html[data-design="modern"] #math-host .karra-skip {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--v-line-soft);
+  background: var(--m-sky-soft);
+}
+
+html[data-design="modern"] #math-host .karra-skip-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--v-surface);
+}
+
+/* ── 7. Guide, Interactive Game Modal & Mascot ───────────────────────────── */
+html[data-design="modern"] .about-guide-panel {
+  border-radius: 22px;
+  border: 1px solid var(--v-card-border);
+  box-shadow: var(--v-shadow);
+}
+
+html[data-design="modern"] .guide-card {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--v-line-soft);
+  background: var(--v-surface-hover);
+}
+
+html[data-design="modern"] .edu-opt,
+html[data-design="modern"] .edu-tile-btn,
+html[data-design="modern"] .edu-alpha-cell,
+html[data-design="modern"] .edu-mem-card {
+  border-radius: 16px !important;
+  box-shadow: var(--v-card-shadow) !important;
+}
+
+html[data-design="modern"] .edu-btn-primary {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 14px !important;
+  background: var(--v-violet) !important;
+  border-color: var(--v-violet) !important;
+  color: #ffffff !important;
+}
+
+html[data-design="modern"] .mascot-bubble {
+  border-radius: 20px;
+  border: 1px solid var(--v-card-border);
+}
+
+html[data-design="modern"] .bubble-btn {
+  padding: 6px 14px;
+  border-radius: 11px;
+  border: 0;
+  background: var(--v-violet);
+  color: #ffffff;
+}
+
+html[data-design="modern"] .bubble-btn.ghost {
+  background: var(--v-surface-hover);
+  color: var(--v-ink);
+}
+
+/* ── 8. Responsive Ergonomics & Fixed Bottom Tab Bar on Mobile ───────────── */
+@media (max-width: 1079px), (max-height: 639px) {
+  html[data-design="modern"] .v-hero {
+    top: calc(env(safe-area-inset-top) + 84px);
+    width: min(460px, calc(100vw - 40px));
+  }
+  html[data-design="modern"] .v-hero-progress {
+    margin-top: 12px;
+    padding: 10px 13px;
+  }
+}
+
+@media (max-width: 960px) {
+  html[data-design="modern"] #math-host .alpha-filter-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+  html[data-design="modern"] #math-host .alpha-filter-row::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-design="modern"] #math-host .alpha-filter-row .alpha-filter-btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Top compact header on mobile */
+  html[data-design="modern"] .dock {
+    height: calc(54px + env(safe-area-inset-top));
+    grid-template-columns: auto 1fr;
+    padding: env(safe-area-inset-top) 14px 0;
+  }
+
+  html[data-design="modern"] .dock-left {
+    display: flex !important;
+  }
+
+  html[data-design="modern"] .kids-total {
+    display: inline-flex !important;
+    height: 28px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  /* Bottom ergonomic 5-tab bar */
+  html[data-design="modern"] .dock-center {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--v-nav-glass);
+    border-top: 1px solid var(--v-line);
+    box-shadow: 0 -4px 20px rgb(42 32 90 / 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 52;
+    overflow: visible;
+  }
+
+  html[data-design="modern"] .dock-tab {
+    height: 48px;
+    min-width: 0;
+    padding: 4px 2px;
+    border-radius: 14px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  html[data-design="modern"] .dock-tab-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  html[data-design="modern"] .dock-tab-label,
+  html[data-design="modern"] .dock-tab.is-active .dock-tab-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.05;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Prevent mobile horizontal overflow & clear bottom tab bar */
+  html[data-design="modern"] .proj-host,
+  html[data-design="modern"] .alpha-host {
+    padding-top: calc(54px + env(safe-area-inset-top) + 20px);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .v-hero {
+    top: calc(env(safe-area-inset-top) + 64px);
+    left: 16px;
+    width: calc(100vw - 32px);
+  }
+
+  html[data-design="modern"] .v-hero-kicker {
+    margin-bottom: 6px;
+    padding: 3px 10px;
+    font-size: 10px;
+  }
+
+  html[data-design="modern"] .v-hero-title {
+    font-size: clamp(30px, 8.6vw, 40px);
+  }
+
+  html[data-design="modern"] .v-hero-actions {
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  html[data-design="modern"] .v-link--primary {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  html[data-design="modern"] .v-link--secondary {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+
+  html[data-design="modern"] .v-hero-progress {
+    margin-top: 10px;
+    padding: 8px 12px;
+    max-width: 300px;
+  }
+
+  html[data-design="modern"] .v-hero-portals {
+    grid-template-columns: repeat(6, minmax(46px, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html[data-design="modern"] .v-hero-portals::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-design="modern"] .gal-orbit.is-shelf {
+    inset: auto 12px calc(114px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .gal-caption {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .gal-hint {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .about-guide-dock {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .about-guide-panel {
+    bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .mascot {
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .mascot-bubble {
+    right: 68px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  html[data-design="modern"] .proj-filter-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  html[data-design="modern"] .proj-filter-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-design="modern"] .proj-filter-link {
+    flex-shrink: 0;
+  }
+
+  html[data-design="modern"] .alpha-matrix-board {
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    gap: 8px;
+  }
+
+  html[data-design="modern"] .alpha-stage-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 720px) and (max-height: 700px) {
+  html[data-design="modern"] .v-hero-progress,
+  html[data-design="modern"] .v-hero-portals {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  html[data-design="modern"] .dock {
+    padding: env(safe-area-inset-top) 10px 0;
+    gap: 8px;
+  }
+  html[data-design="modern"] .dock-brand {
+    font-size: 14px;
+    gap: 6px;
+  }
+  html[data-design="modern"] .dock-right {
+    gap: 6px;
+  }
+  html[data-design="modern"] .kids-total {
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+}
+
+/* ── 9. Low-End Device & Reduced-Motion Performance Guards ──────────────── */
+html[data-design="modern"] body.is-low-end .dock,
+html[data-design="modern"] body.is-low-end .dock-center,
+html[data-design="modern"] body.is-low-end .lang-pop,
+html[data-design="modern"] body.is-low-end .dock-menu-panel,
+html[data-design="modern"] body.is-low-end .about-guide-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 2px 10px rgb(30 27 75 / 0.08) !important;
+}
+
+html[data-design="modern"] h1,
+html[data-design="modern"] h2,
+html[data-design="modern"] .v-hero-title {
+  text-wrap: balance;
+}
+
+html[data-design="modern"] .alpha-check-msg.is-ok,
+html[data-design="modern"] .math-check-msg.is-ok {
+  color: var(--m-green);
+}
+
+html[data-design="modern"] .alpha-check-msg.is-err,
+html[data-design="modern"] .math-check-msg.is-err {
+  color: var(--m-indigo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="modern"] .v-link,
+  html[data-design="modern"] .gal-card,
+  html[data-design="modern"] .proj-row,
+  html[data-design="modern"] .alpha-matrix-cell,
+  html[data-design="modern"] .dock-tab,
+  html[data-design="modern"] .vhp-track i,
+  html[data-design="modern"] .math-progress-track i {
+    transition: none !important;
+  }
+}

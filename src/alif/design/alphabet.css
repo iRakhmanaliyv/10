@@ -1,0 +1,873 @@
+/* Un-Carded Editorial Layout for 28-Letter + ʼ Alphabet Studio (#view-alphabet) */
+
+.alpha-studio-shell {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 0;
+  color: var(--v-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.alpha-studio-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--v-sp-lg);
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  margin-bottom: var(--v-sp-lg);
+  border-bottom: 1px solid var(--v-line);
+}
+
+.alpha-head-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.alpha-head-title {
+  margin: 0;
+  font-family: var(--v-display);
+  font-size: clamp(32px, 4.2vw, 50px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: var(--v-ink);
+}
+
+.alpha-count-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--v-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v-violet);
+  vertical-align: middle;
+}
+
+.alpha-head-sub {
+  margin: 8px 0 0;
+  font-family: var(--v-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+/* Idea Switcher — Underlined Editorial Tabs */
+.alpha-idea-switcher {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.alpha-idea-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--v-muted);
+  transition: color 0.2s ease;
+}
+
+.alpha-idea-btn strong {
+  font-family: var(--v-body);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.alpha-idea-btn span {
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.alpha-idea-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--v-violet);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.26s var(--v-ease);
+}
+
+.alpha-idea-btn:hover {
+  color: var(--v-ink);
+}
+
+.alpha-idea-btn.is-active {
+  color: var(--v-ink);
+}
+
+.alpha-idea-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Filter Row — Plain Text Links */
+.alpha-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--v-line-soft);
+}
+
+.alpha-filter-btn {
+  position: relative;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-muted);
+  font-family: var(--v-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.alpha-filter-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--v-violet);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.26s var(--v-ease);
+}
+
+.alpha-filter-btn:hover,
+.alpha-filter-btn.is-active {
+  color: var(--v-ink);
+}
+
+.alpha-filter-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Matrix Layout: Hairline Typographic Grid + Unboxed Practice Column */
+.alpha-matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+
+.alpha-matrix-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--v-line-soft);
+  border-left: 1px solid var(--v-line-soft);
+}
+
+.alpha-matrix-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 10px;
+  border: 0;
+  border-right: 1px solid var(--v-line-soft);
+  border-bottom: 1px solid var(--v-line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.alpha-matrix-cell:hover {
+  background: var(--v-surface-hover);
+}
+
+.alpha-matrix-cell.is-reformed {
+  background: rgb(var(--v-cyan-rgb) / 0.05);
+}
+
+.alpha-matrix-cell.is-selected {
+  background: var(--v-surface-hover);
+  box-shadow: inset 0 -2px 0 var(--v-violet);
+}
+
+.alpha-cell-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.alpha-cell-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--v-muted);
+}
+
+.alpha-cell-orb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--cell-accent, var(--v-violet)) 50%, var(--v-line));
+  background: color-mix(in srgb, var(--cell-accent, var(--v-violet)) 18%, transparent);
+  transition: transform 0.24s var(--v-ease), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.alpha-matrix-cell:hover .alpha-cell-orb,
+.alpha-matrix-cell.is-selected .alpha-cell-orb {
+  transform: scale(1.35);
+  background: var(--cell-accent, var(--v-violet));
+  border-color: var(--cell-accent, var(--v-violet));
+}
+
+.alpha-cell-glyph {
+  font-family: var(--v-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--v-ink);
+  transform-origin: left center;
+  transition: transform 0.24s var(--v-ease), color 0.2s ease;
+}
+
+.alpha-matrix-cell[data-motion="float-letter"]:hover .alpha-cell-glyph {
+  transform: translateY(-3px) scale(1.14);
+  color: var(--cell-accent, var(--v-violet));
+}
+
+.alpha-matrix-cell[data-motion="orbit-ring"]:hover .alpha-cell-glyph {
+  transform: rotate(-5deg) scale(1.16);
+  color: var(--cell-accent, var(--v-turquoise));
+}
+
+.alpha-matrix-cell[data-motion="logic-morph"]:hover .alpha-cell-glyph {
+  transform: scale(1.22);
+  color: var(--cell-accent, var(--v-turquoise));
+}
+
+.alpha-matrix-cell[data-motion="book-open"]:hover .alpha-cell-glyph {
+  transform: translateX(3px) scale(1.12);
+  color: var(--cell-accent, var(--v-violet));
+}
+
+.alpha-cell-glyph small {
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+.alpha-cell-word {
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right Stage Column — Clean Whitespace, Zero Glass Card Box */
+.alpha-stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 0 12px;
+  color: var(--v-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.alpha-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.alpha-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+
+.alpha-stage-pair {
+  margin: 6px 0 8px;
+  font-family: var(--v-display);
+  font-size: clamp(54px, 7vw, 82px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--v-ink);
+}
+
+.alpha-stage-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.alpha-word-chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--v-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v-violet);
+}
+
+.alpha-stage-art,
+.alpha-spot-art {
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-line-soft);
+  background: var(--v-surface);
+  flex-shrink: 0;
+}
+
+.alpha-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--v-line);
+}
+
+.alpha-subtab {
+  position: relative;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-muted);
+  font-family: var(--v-body);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.alpha-subtab.is-active {
+  color: var(--v-ink);
+  box-shadow: inset 0 -2px 0 var(--v-violet);
+}
+
+.alpha-open-game-btn {
+  margin-left: auto;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  border-bottom: 1.5px solid var(--v-violet) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--v-ink) !important;
+  font-family: var(--v-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.alpha-open-game-btn:hover {
+  color: var(--v-violet) !important;
+}
+
+.alpha-mini-pad {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-r-card);
+  background: var(--v-surface);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.alpha-pad-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.alpha-pad-hint,
+.alpha-spot-hint {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+.alpha-check-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alpha-check-prompt,
+.alpha-quiz-q {
+  margin: 0;
+  font-family: var(--v-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--v-ink);
+}
+
+.alpha-check-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.alpha-check-opt {
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+  color: var(--v-ink);
+  font-family: var(--v-display);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.alpha-check-opt:hover {
+  border-color: var(--v-violet);
+  background: var(--v-surface-hover);
+}
+
+.alpha-check-opt.is-correct {
+  border-color: var(--v-turquoise);
+  color: var(--v-turquoise);
+  background: rgb(var(--v-turquoise-rgb) / 0.08);
+}
+
+.alpha-check-opt.is-wrong {
+  border-color: var(--v-coral);
+  color: var(--v-coral);
+  background: rgb(var(--v-coral-rgb) / 0.08);
+}
+
+.alpha-check-msg {
+  min-height: 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* Idea 2: Spotlight & Horizontal Letter Strip */
+.alpha-spotlight {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--v-line);
+  background: transparent;
+}
+
+.alpha-nav-arrow {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--v-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-ink);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.alpha-nav-arrow:hover {
+  color: var(--v-violet);
+  border-bottom-color: var(--v-violet);
+}
+
+.alpha-spot-center {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.alpha-spot-info {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alpha-spot-pos {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--v-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.alpha-diff-new {
+  font-family: var(--v-display);
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--v-ink);
+}
+
+.alpha-strip-dock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--v-line-soft);
+  scrollbar-width: none;
+}
+
+.alpha-strip-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.alpha-strip-item {
+  flex: 0 0 auto;
+  min-width: 46px;
+  padding: 8px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.alpha-strip-item small {
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.alpha-strip-item strong {
+  font-family: var(--v-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--v-ink);
+}
+
+.alpha-strip-item.is-active {
+  border-bottom-color: var(--v-violet);
+  color: var(--v-violet);
+}
+
+/* Idea 3: Quick Test + Full Order List */
+.alpha-cards-lower {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+  gap: 36px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.alpha-quiz-card,
+.alpha-ref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.alpha-quiz-head,
+.alpha-ref-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--v-line);
+  font-size: 13px;
+  color: var(--v-muted);
+}
+
+.alpha-streak {
+  font-family: var(--v-display);
+  font-weight: 700;
+  color: var(--v-saffron);
+}
+
+.alpha-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--v-line-soft);
+}
+
+.alpha-ref-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--v-line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.alpha-ref-row:hover,
+.alpha-ref-row.is-active {
+  background: var(--v-surface-hover);
+}
+
+.alpha-ref-num {
+  min-width: 22px;
+  font-size: 11px;
+  color: var(--v-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.alpha-ref-glyph {
+  font-family: var(--v-display);
+  font-size: 17px;
+  font-weight: 700;
+  transform-origin: left center;
+  transition: transform 0.2s var(--v-ease), color 0.2s ease;
+}
+
+.alpha-ref-row:hover .alpha-ref-glyph {
+  transform: scale(1.1);
+  color: var(--v-violet);
+}
+
+.alpha-ref-ex {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--v-muted);
+}
+
+/* Integrated Language & Letter Games Section — Un-Carded Editorial Rows */
+.alpha-games-dock {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--v-line);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.alpha-games-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.alpha-games-title {
+  margin: 0;
+  font-family: var(--v-display);
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 700;
+  color: var(--v-ink);
+}
+
+.alpha-games-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+.alpha-games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 28px;
+}
+
+.alpha-game-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--v-line-soft);
+  border-radius: 0;
+  background: transparent;
+}
+
+.alpha-game-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--v-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.alpha-game-glyph {
+  min-width: 32px;
+  font-family: var(--v-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--v-violet);
+}
+
+.alpha-game-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alpha-game-info strong {
+  font-family: var(--v-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--v-ink);
+}
+
+.alpha-game-info small {
+  font-size: 12px;
+  color: var(--v-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alpha-game-go {
+  font-size: 15px;
+  color: var(--v-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.alpha-game-btn:hover .alpha-game-go {
+  color: var(--v-ink);
+  transform: translateX(3px);
+}
+
+.alpha-game-pvp-btn {
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid var(--v-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--v-muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.alpha-game-pvp-btn:hover {
+  color: var(--v-turquoise);
+  border-bottom-color: var(--v-turquoise);
+}
+
+/* Floating Illustration Preview on Desktop Hover */
+.alpha-hover-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  width: 176px;
+  padding: 10px 10px 9px;
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-card-border);
+  background: var(--v-card-bg-hover);
+  box-shadow: var(--v-card-shadow-hover);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.18s var(--v-ease), transform 0.22s var(--v-ease);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+body.is-low-end .alpha-hover-preview {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.alpha-hover-preview.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.alpha-hover-preview canvas {
+  display: block;
+  width: 148px;
+  height: 110px;
+}
+
+.alpha-hp-caption {
+  max-width: 100%;
+  font-family: var(--v-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--v-ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 720px), (prefers-reduced-motion: reduce) {
+  .alpha-hover-preview {
+    display: none !important;
+  }
+}

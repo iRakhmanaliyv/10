@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VESNA KIDS — Öyinli alifbo va matematika</title>
+    <meta name="description" content="Bolalar uçun öyinli alifbo, 42 ta interaktiv öyin, matematika maşqlari va çiroyli 3D tajriba. VESNA KIDS bilan örganiş qiziqarli!" />
+    <meta property="og:title" content="VESNA KIDS — Öyinli alifbo va matematika" />
+    <meta property="og:description" content="Bolalar uçun öyinli alifbo, 42 ta interaktiv öyin, matematika maşqlari va çiroyli 3D tajriba." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vesnauz.onrender.com/" />
+    <meta property="og:site_name" content="VESNA KIDS" />
+    <meta property="og:image" content="https://vesnauz.onrender.com/assets/og-image.png?v=vesnauz1" />
+    <meta property="og:image:secure_url" content="https://vesnauz.onrender.com/assets/og-image.png?v=vesnauz1" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VESNA KIDS — bolalar uçun öyinli alifbo va matematika platformasi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VESNA KIDS — Öyinli alifbo va matematika" />
+    <meta name="twitter:description" content="Bolalar uçun öyinli alifbo, 42 ta interaktiv öyin, matematika maşqlari va çiroyli 3D tajriba." />
+    <meta name="twitter:image" content="https://vesnauz.onrender.com/assets/og-image.png?v=vesnauz1" />
+    <meta name="twitter:image:alt" content="VESNA KIDS — Öyinli alifbo va matematika" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="alternate icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+    <link rel="alternate icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="image_src" href="https://vesnauz.onrender.com/assets/og-image.png?v=vesnauz1" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/pwa-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/pwa-512.png" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="application-name" content="VESNA KIDS" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="VESNA KIDS" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:ital,wght@0,400..800;1,400..700&subset=latin-ext&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+
+    <!-- Minimal Atmospheric Canvas -->
+    <div class="site-bg" id="site-bg" aria-hidden="true"></div>
+    <canvas id="living-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- View 1: Gallery (Typography-First Hero + 3D Magic Sphere) -->
+    <section id="view-gallery" class="view" aria-label="Olam">
+      <div id="gal-canvas" class="canvas-host"></div>
+      <div class="v-hero">
+        <p class="v-hero-kicker">Vesna · 4–8 yoş</p>
+        <h1 class="v-hero-title">Öyna.<br />Örgan.<br /><em>Kaşf qil.</em></h1>
+        <p class="v-hero-copy">Alifbo, matematika va mantiqiy öyinlar birlaşgan 3D taʼlim olami. Har bir harf va raqamni öz qölingiz bilan kashf eting.</p>
+        <div class="v-hero-actions">
+          <a class="v-link v-link--primary" href="#projects" data-route="projects">Örganişni boşlaş →</a>
+          <a class="v-link v-link--secondary" href="#alphabet" data-route="alphabet">Alifbo →</a>
+          <a class="v-link v-link--secondary" href="#math" data-route="math">Matematika →</a>
+        </div>
+        <button type="button" class="v-hero-progress" id="v-hero-progress" aria-live="polite">
+          <div class="vhp-row">
+            <span class="vhp-badge" id="hero-stars-val">★ 0</span>
+            <span class="vhp-meta" id="hero-games-val">0 / 42 öyin</span>
+            <span class="vhp-go" id="hero-progress-go">Davom etiş →</span>
+          </div>
+          <div class="vhp-track" aria-hidden="true"><i id="hero-progress-bar"></i></div>
+        </button>
+        <div class="v-hero-portals" id="v-hero-portals" aria-label="Taʼlim olamlari"></div>
+        <div class="v-hero-stats" aria-hidden="true">
+          <span><b>28</b> harf</span>
+          <i>·</i>
+          <span><b>42</b> öyin</span>
+          <i>·</i>
+          <span><b>3D</b> dunyo</span>
+        </div>
+      </div>
+      <div class="gal-orbit" id="gal-orbit" aria-label="Tanlangan öyinlar"></div>
+      <div class="gal-caption" aria-live="polite">
+        <div class="gal-caption-inner" id="gal-caption-inner"></div>
+      </div>
+      <div class="gal-hint" id="gal-hint" data-i18n="hint_spin">SFERANI AYLANTIRING · OBYEKTNI BOSING</div>
+    </section>
+
+    <!-- View 2: Games Editorial Catalog -->
+    <section id="view-projects" class="view view-scroll" aria-label="Öyinlar">
+      <div id="proj-host" class="proj-host"></div>
+    </section>
+
+    <!-- View 3: 28-Letter + ʼ Alphabet Studio -->
+    <section id="view-alphabet" class="view view-scroll" aria-label="Alifbo">
+      <div id="alpha-host" class="alpha-host"></div>
+    </section>
+
+    <!-- View 4: Matematika Studio -->
+    <section id="view-math" class="view view-scroll" aria-label="Matematika" data-i18n-aria="nav_math">
+      <div id="math-host" class="alpha-host"></div>
+    </section>
+
+    <!-- View 5: Guide + 3D Chrome Bot -->
+    <section id="view-about" class="view" aria-label="Yöriqnoma">
+      <div id="about-canvas" class="canvas-host"></div>
+      <div class="about-guide-dock" id="about-guide-dock">
+        <button type="button" class="v-text-btn about-guide-toggle" id="about-guide-toggle" aria-expanded="false">
+          <span data-i18n="guide_btn">Sayt yöriqnomasi</span>
+        </button>
+        <aside class="about-guide-panel" id="about-guide-panel" aria-hidden="true">
+          <div class="about-guide-head">
+            <div>
+              <h2 class="about-guide-title" id="guide-title" data-i18n="guide_title">VESNA KIDS — Yöriqnoma</h2>
+              <p class="about-guide-sub" id="guide-sub" data-i18n="guide_sub">Boğça va 1-sinf öquvçilari uçun</p>
+            </div>
+            <button type="button" class="v-text-btn about-guide-close" id="about-guide-close" data-i18n="close">Yopiş</button>
+          </div>
+          <div class="guide-body" id="guide-body"></div>
+        </aside>
+      </div>
+      <div class="about-scroll-hint" id="about-scroll-hint">
+        <span data-i18n="scroll">SURİŞ</span><span class="about-scroll-arrow" id="about-scroll-arrow">→</span>
+      </div>
+    </section>
+
+    <!-- Minimal Floating Cursors -->
+    <div class="gal-cursor-label" id="gal-cursor-label">Maʼlumot</div>
+    <div class="proj-view-bubble" id="proj-view-bubble">Öynaş</div>
+
+    <!-- Clean Full-Space Game Environment -->
+    <div class="edu-modal" id="edu-modal" aria-hidden="true">
+      <div class="edu-stage">
+        <div class="edu-top">
+          <div class="edu-top-left">
+            <button type="button" class="v-text-btn edu-back-link" id="edu-close">← <span data-i18n="nav_games">Öyinlar</span></button>
+            <div class="edu-top-meta">
+              <span class="edu-top-title" id="edu-title"></span>
+              <span class="edu-top-sub" id="edu-sub"></span>
+            </div>
+          </div>
+          <div class="edu-top-right">
+            <span class="edu-score" id="edu-score">★ 0</span>
+          </div>
+        </div>
+        <div id="edu-body"></div>
+      </div>
+    </div>
+
+    <!-- Minimal Settings Popover -->
+    <div class="dock-menu-panel" id="dock-menu-panel" aria-hidden="true">
+      <p class="menu-avail" data-i18n="menu_intro">Özbek alifbosi: Ç · Ğ · Ö · Ş · ʼ</p>
+      <div class="menu-group">
+        <span class="menu-label" data-i18n="design_label">Dizayn uslubi</span>
+        <div class="design-switch" id="design-switch" role="group" aria-label="Design system">
+          <button type="button" class="design-opt" id="design-modern-btn" data-design-val="modern" aria-pressed="true" data-i18n="design_modern">Modern dizayn</button>
+          <button type="button" class="design-opt" id="design-classic-btn" data-design-val="classic" aria-pressed="false" data-i18n="design_classic">Klassik dizayn</button>
+        </div>
+      </div>
+      <div class="menu-group">
+        <span class="menu-label" data-i18n="set_every">Köz dam olişi har</span>
+        <div class="chips" id="chips-interval"></div>
+      </div>
+      <div class="menu-group">
+        <span class="menu-label" data-i18n="set_rest">Dam oliş vaqti</span>
+        <div class="chips" id="chips-rest"></div>
+      </div>
+      <button type="button" class="menu-row menu-btn" id="btn-theme-toggle" role="switch" aria-checked="false">
+        <span data-i18n="theme_mode">Kungi / Tungi rejim</span>
+        <span class="vesna-theme-switch is-menu" id="menu-theme-switch" aria-hidden="true">
+          <span class="vts-glow"></span>
+          <span class="vts-stars"><i></i><i></i></span>
+          <span class="vts-thumb">
+            <svg class="vts-icon vts-moon" viewBox="0 0 24 24" fill="none"><path d="M20.2 14.5A8.2 8.2 0 0 1 9.5 3.8a8.4 8.4 0 1 0 10.7 10.7Z" fill="currentColor"/></svg>
+            <svg class="vts-icon vts-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="menu-row menu-btn" id="btn-guide-open">
+        <span data-i18n="guide_btn">Yöriqnoma</span><span class="menu-row-num">↗</span>
+      </button>
+      <button type="button" class="menu-row menu-btn" id="btn-rest-now">
+        <span data-i18n="rest_now">Hozir dam olamiz</span><span class="menu-row-num">↗</span>
+      </button>
+      <button type="button" class="menu-row menu-btn" id="btn-eye-now">
+        <span data-i18n="eye_now">Köz maşqi</span><span class="menu-row-num">↗</span>
+      </button>
+    </div>
+
+    <!-- Restrained Frosted-Glass Minimal Top Navigation -->
+    <nav class="dock" id="dock" aria-label="Asosiy menyu">
+      <div class="dock-left">
+        <a class="dock-brand" href="#gallery" data-route="gallery">VESNA KIDS</a>
+      </div>
+      <div class="dock-center">
+        <a class="dock-tab" href="#gallery" data-route="gallery">
+          <svg class="dock-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+          <span class="dock-tab-label" data-i18n="nav_sphere">Olam</span>
+          <span class="dock-tab-num">1</span>
+        </a>
+        <a class="dock-tab" href="#projects" data-route="projects">
+          <svg class="dock-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span class="dock-tab-label" data-i18n="nav_games">Öyinlar</span>
+          <span class="dock-tab-num">2</span>
+        </a>
+        <a class="dock-tab" href="#alphabet" data-route="alphabet">
+          <svg class="dock-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 10h6M12 7v6"/></svg>
+          <span class="dock-tab-label" data-i18n="nav_letters">Alifbo</span>
+          <span class="dock-tab-num">3</span>
+        </a>
+        <a class="dock-tab" href="#math" data-route="math">
+          <svg class="dock-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+          <span class="dock-tab-label" data-i18n="nav_math">Matematika</span>
+          <span class="dock-tab-num">4</span>
+        </a>
+        <a class="dock-tab" href="#about" data-route="about">
+          <svg class="dock-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span class="dock-tab-label" data-i18n="nav_alphabet">Yöriqnoma</span>
+          <span class="dock-tab-num">5</span>
+        </a>
+      </div>
+      <div class="dock-right">
+        <span class="kids-total" id="kids-total" title="Yiğgan yulduzçalaringiz">★ 0</span>
+        <button type="button" class="dock-icon" id="nav-lang" aria-label="Language" aria-expanded="false">
+          <span class="dock-icon-label" id="lang-code">UZ</span>
+        </button>
+        <button type="button" class="vesna-theme-switch" id="nav-theme" role="switch" aria-checked="false" aria-label="Kun / Tun rejimi" title="Kungi / Tungi rejim">
+          <span class="vts-glow" aria-hidden="true"></span>
+          <span class="vts-stars" aria-hidden="true"><i></i><i></i></span>
+          <span class="vts-thumb" aria-hidden="true">
+            <svg class="vts-icon vts-moon" viewBox="0 0 24 24" fill="none"><path d="M20.2 14.5A8.2 8.2 0 0 1 9.5 3.8a8.4 8.4 0 1 0 10.7 10.7Z" fill="currentColor"/></svg>
+            <svg class="vts-icon vts-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <button type="button" class="dock-menu-btn" id="dock-menu-btn" aria-label="Sozlamalar" aria-expanded="false">
+          <span class="dock-menu-dot"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="lang-pop" id="lang-pop" aria-hidden="true"></div>
+    <div id="root"></div>
+    <noscript><p style="color:#fff;padding:24px;font-family:sans-serif">JavaScript kerak / Нужен JavaScript / JavaScript required.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,308 @@
+/* VESNA KIDS — Minimal Structural Layout & In-Game Arena Primitives */
+
+#living-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.view-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.alpha-host {
+  min-height: 100%;
+  padding: calc(56px + env(safe-area-inset-top) + 36px) clamp(16px, 5vw, 64px) 96px;
+  display: flex;
+  justify-content: center;
+}
+
+button:focus-visible,
+.dock-tab:focus-visible,
+.dock-brand:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--v-violet);
+  outline-offset: 3px;
+}
+
+/* 2-Player PvP Controls & Split-Screen Duel Arena inside Game Modal */
+.edu-top,
+.edu-top-right {
+  flex-wrap: wrap;
+}
+
+.edu-pvp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--v-line-soft);
+  border-bottom: 1px solid var(--v-line-soft);
+}
+
+.edu-pvp-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border-radius: var(--v-r-badge);
+  font-size: 13.5px;
+  font-weight: 800;
+  border: 1px solid var(--v-line);
+  color: var(--v-muted);
+}
+
+.edu-pvp-player.p1.is-turn {
+  border-color: var(--v-turquoise);
+  color: var(--v-ink);
+}
+
+.edu-pvp-player.p2.is-turn {
+  border-color: var(--v-saffron);
+  color: var(--v-ink);
+}
+
+.edu-pvp-mid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edu-pvp-turn-tag {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--v-violet);
+}
+
+.edu-duel-question {
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--v-r-card);
+  text-align: center;
+  font: 700 clamp(20px, 2.8vw, 28px)/1.3 var(--v-display);
+  color: var(--v-ink);
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+}
+
+.edu-duel-arena {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.edu-duel-side {
+  padding: 14px;
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edu-duel-side.p1 { border-top: 2px solid var(--v-turquoise); }
+.edu-duel-side.p2 { border-top: 2px solid var(--v-saffron); }
+
+.edu-duel-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--v-ink);
+}
+
+.edu-duel-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.edu-duel-btn {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+@media (max-width: 680px) {
+  .edu-duel-arena {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Trace Picker, Board Challenge & Expanded Games UI */
+.edu-trace-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.edu-trace-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--v-line-soft);
+  margin-top: 12px;
+}
+
+.edu-trace-pill {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border-radius: var(--v-r-btn);
+  border: 1px solid var(--v-line);
+  background: transparent;
+  color: var(--v-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.edu-trace-pill:hover { color: var(--v-ink); border-color: var(--v-ink); }
+.edu-trace-pill.is-active { border-color: var(--v-violet); color: var(--v-violet); font-weight: 800; }
+.edu-trace-pill.is-done { border-color: var(--v-turquoise); color: var(--v-turquoise); }
+
+.edu-board-challenge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--v-line);
+  color: var(--v-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.edu-board-challenge strong {
+  color: var(--v-violet);
+  font-size: 17px;
+}
+
+.edu-pattern-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 18px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+}
+
+.edu-pattern-cell {
+  min-width: 60px;
+  height: 60px;
+  padding: 0 12px;
+  border-radius: var(--v-r-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 26px var(--v-display);
+  color: var(--v-ink);
+  border: 1px solid var(--v-line);
+}
+
+.edu-pattern-cell.is-gap {
+  border-style: dashed;
+  border-color: var(--v-violet);
+  color: var(--v-violet);
+}
+
+.edu-sort-bins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.edu-sort-bin {
+  min-height: 76px;
+  padding: 14px;
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+  color: var(--v-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.edu-sort-bin:hover {
+  transform: translateY(-2px);
+  border-color: var(--v-violet);
+}
+
+.edu-sort-bin small { font-size: 12px; font-weight: 600; color: var(--v-muted); }
+.edu-sort-bin.is-correct { border-color: var(--v-turquoise); color: var(--v-turquoise); }
+.edu-sort-bin.is-wrong { border-color: var(--v-coral); color: var(--v-coral); }
+
+.edu-sort-token {
+  margin: 10px auto 6px;
+  width: 108px;
+  height: 108px;
+  border-radius: var(--v-r-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--v-line);
+  background: var(--v-surface);
+  color: var(--v-ink);
+  font: 700 44px var(--v-display);
+}
+
+.edu-sort-token small { font-size: 12px; font-weight: 700; color: var(--v-muted); }
+
+.edu-color-mix-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.edu-color-swatch {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
+}
+
+.edu-color-op {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--v-ink);
+}

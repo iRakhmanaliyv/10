@@ -1,0 +1,519 @@
+/* Typography-First Editorial Hero & 3D Magic Sphere + Featured Cards Overlay */
+.v-hero {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: clamp(20px, 5vw, 84px);
+  transform: translateY(-50%);
+  width: min(420px, 34vw, calc(100vw - 44px));
+  pointer-events: none;
+}
+
+.v-hero > * {
+  pointer-events: auto;
+}
+
+.v-hero-kicker {
+  margin: 0 0 var(--v-sp-md);
+  padding: 0;
+  font-family: var(--v-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+
+.v-hero-title {
+  margin: 0;
+  font-family: var(--v-display);
+  font-size: clamp(46px, 5.4vw, 80px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--v-ink);
+}
+
+.v-hero-title em {
+  display: block;
+  font-style: normal;
+  color: var(--v-violet);
+}
+
+.v-hero-copy {
+  max-width: 380px;
+  margin: var(--v-sp-lg) 0 0;
+  font-family: var(--v-body);
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
+  font-weight: 600;
+  line-height: 1.62;
+  color: var(--v-muted);
+}
+
+/* Underlined Editorial Links — zero button background, zero border-radius, zero box-shadow */
+.v-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+  margin-top: var(--v-sp-lg);
+}
+
+.v-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--v-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--v-ink);
+  transition: color 0.25s var(--v-ease);
+}
+
+.v-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0.38);
+  transform-origin: left center;
+  opacity: 0.68;
+  transition: transform 0.34s var(--v-ease), opacity 0.25s ease;
+}
+
+.v-link:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.v-link--primary {
+  color: var(--v-ink);
+}
+
+.v-link--primary::after {
+  background: var(--v-violet);
+  transform: scaleX(1);
+  opacity: 0.95;
+}
+
+.v-link--primary:hover {
+  color: var(--v-violet);
+}
+
+.v-link--secondary {
+  color: var(--v-muted);
+}
+
+.v-link--secondary:hover {
+  color: var(--v-ink);
+}
+
+/* Unboxed Inline Typography Stats */
+.v-hero-stats {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--v-sp-md);
+  font-family: var(--v-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+}
+
+.v-hero-stats span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.v-hero-stats b {
+  font-family: var(--v-display);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--v-ink);
+}
+
+.v-hero-stats i {
+  font-style: normal;
+  opacity: 0.45;
+}
+
+/* Circular 3D Category Portals Strip in Hero */
+.v-hero-portals {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  max-width: 416px;
+}
+
+.v-portal-btn {
+  --portal-accent: var(--v-violet);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--v-ink);
+  transition: transform 0.24s var(--v-ease);
+}
+
+.v-portal-orb {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #ffffff 0%, #f1eeff 100%);
+  border: 2px solid color-mix(in srgb, var(--portal-accent) 34%, var(--v-line));
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--portal-accent) 16%, rgb(30 27 75 / 0.08));
+  overflow: hidden;
+  transition: transform 0.28s var(--v-ease), border-color 0.22s ease, box-shadow 0.28s var(--v-ease);
+}
+
+html[data-theme='dark'] .v-portal-orb {
+  background: radial-gradient(circle, #211a44 0%, #140f2c 100%);
+  box-shadow: 0 8px 18px rgb(4 2 14 / 0.42);
+}
+
+.v-portal-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--portal-accent) 44%, transparent);
+  pointer-events: none;
+  transition: transform 0.45s var(--v-ease);
+}
+
+.v-portal-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--v-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--portal-accent);
+  background: color-mix(in srgb, var(--portal-accent) 12%, var(--v-surface));
+}
+
+.v-portal-orb img,
+.proj-world-orb img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.32s var(--v-ease);
+}
+
+.v-portal-label {
+  max-width: 100%;
+  font-family: var(--v-body);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--v-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.v-portal-btn:hover,
+.v-portal-btn:focus-visible {
+  outline: none;
+  transform: translateY(-3px);
+}
+
+.v-portal-btn:hover .v-portal-orb,
+.v-portal-btn:focus-visible .v-portal-orb {
+  border-color: var(--portal-accent);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--portal-accent) 28%, rgb(30 27 75 / 0.14));
+}
+
+.v-portal-btn:hover .v-portal-orb img {
+  transform: scale(1.08);
+}
+
+.v-portal-btn:hover .v-portal-ring {
+  transform: rotate(28deg);
+}
+
+.v-portal-btn:hover .v-portal-label {
+  color: var(--v-ink);
+}
+
+/* Featured Editorial Game Cards Constellation Around 3D Sphere */
+.gal-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gal-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 196px;
+  min-height: 76px;
+  padding: 9px 11px;
+  border-radius: var(--v-r-card);
+  border: 1px solid var(--v-card-border);
+  background: var(--v-card-bg);
+  box-shadow: var(--v-card-shadow);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  color: var(--v-ink);
+  text-align: left;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate3d(var(--ox, 0px), var(--oy, 0px), 0) translate(-50%, -50%);
+  transition:
+    transform 0.28s var(--v-ease),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.28s var(--v-ease);
+}
+
+.gal-card::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--card-accent, var(--v-violet));
+  opacity: 0.72;
+  transition: opacity 0.24s ease, transform 0.28s var(--v-ease);
+}
+
+.gal-card:hover,
+.gal-card:focus-visible {
+  outline: none;
+  background: var(--v-card-bg-hover);
+  border-color: color-mix(in srgb, var(--card-accent, var(--v-violet)) 52%, var(--v-card-border));
+  box-shadow: var(--v-card-shadow-hover);
+  transform: translate3d(
+      calc(var(--ox, 0px) + var(--mx, 0) * 3px),
+      calc(var(--oy, 0px) - 3px + var(--my, 0) * 2px),
+      0
+    )
+    translate(-50%, -50%);
+}
+
+.gal-card:hover::before,
+.gal-card:focus-visible::before {
+  opacity: 1;
+}
+
+.gal-card-orb-wrap {
+  flex-shrink: 0;
+}
+
+.gal-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gal-card-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gal-card-num {
+  font-family: var(--v-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--v-muted);
+  flex-shrink: 0;
+}
+
+.gal-card-title {
+  font-family: var(--v-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--v-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gal-card-cat {
+  font-family: var(--v-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--v-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gal-card-hover-sub {
+  font-family: var(--v-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--card-accent, var(--v-violet));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.72;
+  transform: translateY(1px);
+  transition: opacity 0.22s ease, transform 0.24s var(--v-ease);
+}
+
+.gal-card:hover .gal-card-hover-sub,
+.gal-card:focus-visible .gal-card-hover-sub {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gal-card-arrow {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--v-muted);
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 2px;
+  transition: transform 0.24s var(--v-ease), color 0.2s ease;
+}
+
+.gal-card:hover .gal-card-arrow {
+  color: var(--card-accent, var(--v-violet));
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 1080px) and (min-height: 640px) {
+  @keyframes galCardFloat {
+    0%, 100% {
+      margin-top: 0px;
+    }
+    50% {
+      margin-top: -5px;
+    }
+  }
+  .gal-orbit.is-floating .gal-card {
+    animation: galCardFloat 6.2s ease-in-out var(--delay, 0s) infinite;
+  }
+  .gal-orbit.is-floating .gal-card:hover {
+    animation-play-state: paused;
+  }
+}
+
+body.is-low-end .gal-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.is-low-end .gal-orbit.is-floating .gal-card {
+  animation: none !important;
+}
+
+/* Caption & Hint centered cleanly below the 3D Learning Sphere */
+.gal-side,
+.gal-featured-strip,
+.gal-counter-wrap,
+.gal-overview,
+.gal-cursor-label {
+  display: none !important;
+}
+
+@media (min-width: 1025px) {
+  .gal-caption,
+  .gal-hint {
+    left: calc(50% + min(220px, 17vw));
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+  .gal-caption,
+  .gal-hint {
+    left: calc(50% + min(170px, 18vw));
+  }
+}
+
+.gal-caption,
+html[data-theme='dark'] .gal-caption,
+html[data-theme='light'] .gal-caption {
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.gal-cap-title {
+  font-family: var(--v-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--v-ink);
+}
+
+.gal-cap-cat {
+  font-family: var(--v-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--v-muted);
+}
+
+.gal-hint,
+html[data-theme='dark'] .gal-hint,
+html[data-theme='light'] .gal-hint {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-family: var(--v-body);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+  text-shadow: none;
+}
